@@ -460,9 +460,12 @@
     (
       (lat-diff (if (> lat1 lat2) (- lat1 lat2) (- lat2 lat1)))
       (lng-diff (if (> lng1 lng2) (- lng1 lng2) (- lng2 lng1)))
+      (total-diff (+ lat-diff lng-diff))
     )
-    ;; Convert to approximate km (very simplified)
-    (/ (+ lat-diff lng-diff) u100000)
+    ;; Convert to approximate km (very simplified) - ensure we work with uints
+    (if (> total-diff 0)
+      (/ (to-uint total-diff) u100000)
+      u1) ;; Minimum 1km distance
   )
 )
 
